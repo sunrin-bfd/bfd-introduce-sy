@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta charset="UTF-8">
+  <title>김시윤 자기소개 페이지</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+  function copyText(text, textSpan) {
+    var originalText = textSpan.innerText;
+
+    function success() {
+      textSpan.innerText = "복사완료!";
+      textSpan.style.color = "#22c55e"; // 초록색 유지
+      textSpan.style.fontWeight = "bold";
+
+      setTimeout(function () {
+        textSpan.innerText = originalText;
+        // 특정 색상을 지정하는 대신, 빈 값을 넣어 CSS 설정으로 돌아가게 합니다.
+        textSpan.style.color = "";
+        textSpan.style.fontWeight = "";
+      }, 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(success).catch(err => {
+        fallbackCopy(text, success);
+      });
+    } else {
+      MP8PH
+      fallbackCopy(text, success);
+    }
+
+    function fallbackCopy(text, cb) {
+      var textArea = document.createElement("textarea");
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      cb();
+    }
+  }
+</script>
+
+<body>
+  <header class="hero">
+    <img src="./KakaoTalk_20260403_094102342.webp" alt="프로필 사진" class="profile">
+    <h1 class="typing">안녕하세요!!</h1>
+    <p class="special"><strong>BFD 부원</strong><span> 김시윤</span> 입니다!</p>
+  </header>
+
+  <section class="card">
+    <h2>🙋‍♂️ About Me</h2>
+    <p>
+      안산시 상록구 해양중학교 졸업 👨‍🎓<br>
+      서울시 용산구 선린인터넷고등학교 재학중 🏫<br>
+      생년월일: 2010/02/22🎂
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>📞 Contact</h2>
+    <div class="contact-item">
+      <span onclick="copyText('graunding2024@gmail.com', this)">Email : ksy23544@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <span onclick="copyText('010-4026-6935', this)">Tel : 010-5445-2184</span>
+    </div>
+    <div class="contact-item">
+      <span onclick="copyText('@mh_171g', this)">Insta : @siyun.222</span>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BFD All rights reserved
+  </footer>
+</body>
+
+</html>
